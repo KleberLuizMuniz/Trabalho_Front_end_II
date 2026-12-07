@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>cadastro de usuario</title>
+    <meta charset="utf-8">
+</head>
+<body onload="mostrarEmail()">
+    <p id="txtEmailUsuario"></p>
+    <h1>cadastro de usuario</h1>
+    <p>
+        <label for="txtEmail">email do usuario</label>
+        <input id="txtEmail" type="text" placeholder="digite seu email" autofocus>
+    </p>
+    <p>
+        <label for="txtSenha">senha do usuario</label>
+        <input id="txtSenha" type="password" placeholder="digite sua senha">
+    </p>
+    <p id="txtMensagem"></p>
+    <p>
+        <button type="button" onclick="cadastrarUsuario()">gravar cadastro</button>
+        <button type="button" onclick="retornarLogin()">retornar ao login</button>
+    </p>
+
+    <script type="text/javascript">
+        function mostrarEmail() {
+            let email = sessionStorage.getItem("emailUsuario");
+            if (email == null) {
+                email = "nao cadastrado";
+            }
+            document.getElementById("txtEmailUsuario").innerHTML = `email: ${email}`;
+        }
+
+        function cadastrarUsuario() {
+            let mensagem;
+            let email = document.getElementById("txtEmail").value;
+            let senha = document.getElementById("txtSenha").value;
+
+            if (email == "") {
+                mensagem = "preencha o email do usuario";
+                document.getElementById("txtEmail").focus();
+            } else if (senha == "") {
+                mensagem = "preencha a senha do usuario";
+                document.getElementById("txtSenha").focus();
+            } else {
+                sessionStorage.setItem("emailUsuario", email);
+                sessionStorage.setItem("senhaUsuario", senha);
+                mostrarEmail();
+                mensagem = "usuario cadastrado com sucesso";
+            }
+
+            document.getElementById("txtMensagem").innerHTML = `<b>${mensagem}</b>`;
+        }
+
+        function retornarLogin() {
+            location.assign("index.html");
+        }
+    </script>
+</body>
+</html>

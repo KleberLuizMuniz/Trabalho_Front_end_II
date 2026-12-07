@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>consulta de equipamento</title>
+    <meta charset="utf-8">
+    <script type="text/javascript" src="js/js-av2.js"></script>
+</head>
+<body onload="mostrarEmail(); consultarEstoque()">
+    <p id="txtEmailUsuario"></p>
+    <h1>dados dos ar-condicionados</h1>
+    <p>
+        <label for="txtCodigo">codigo do produto</label>
+        <input id="txtCodigo" type="text" readonly>
+    </p>
+    <p>
+        <label for="txtNome">nome da linha de ar-condicionado</label>
+        <input id="txtNome" type="text" readonly>
+    </p>
+    <p>
+        <label for="txtMarca">marca</label>
+        <input id="txtMarca" type="text" readonly>
+    </p>
+    <p>
+        <label for="txtModelo">modelo</label>
+        <input id="txtModelo" type="text" readonly>
+    </p>
+    <p>
+        <label for="txtQuantidade">quantidade em estoque</label>
+        <input id="txtQuantidade" type="text" readonly>
+    </p>
+    <p id="txtMensagem"></p>
+    <p><button type="button" onclick="retornarMenu()">retornar ao menu</button></p>
+
+    <script type="text/javascript">
+        function mostrarEmail() {
+            let email = sessionStorage.getItem("emailUsuario");
+            if (email == null) {
+                email = "nao cadastrado";
+            }
+            document.getElementById("txtEmailUsuario").innerHTML = `email: ${email}`;
+        }
+
+        function consultarEstoque() {
+            if (sessionStorage.getItem("codigoProduto") == null) {
+                document.getElementById("txtMensagem").innerHTML = "<b>nenhum equipamento cadastrado</b>";
+                return;
+            }
+
+            const estoque1 = new EstoqueArCondicionado(
+                sessionStorage.getItem("codigoProduto"),
+                sessionStorage.getItem("nomeProduto"),
+                sessionStorage.getItem("marca"),
+                sessionStorage.getItem("modelo"),
+                Number(sessionStorage.getItem("quantidadeEstoque"))
+            );
+
+            document.getElementById("txtCodigo").value = estoque1.codigoProduto;
+            document.getElementById("txtNome").value = estoque1.nomeProduto;
+            document.getElementById("txtMarca").value = estoque1.marca;
+            document.getElementById("txtModelo").value = estoque1.modelo;
+            document.getElementById("txtQuantidade").value = estoque1.quantidadeEstoque;
+        }
+
+        function retornarMenu() {
+            location.assign("menuPrincipal.html");
+        }
+    </script>
+</body>
+</html>

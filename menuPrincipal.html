@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>menu principal</title>
+    <meta charset="utf-8">
+</head>
+<body onload="mostrarEmail()">
+    <p id="txtEmailUsuario"></p>
+    <h1>menu principal</h1>
+    <p><a href="cadastrarProduto.html">1 - registrar arcondicionado</a></p>
+    <p><a href="adicionarEstoque.html">2 - registrar entrada de unidades</a></p>
+    <p><a href="retirarEstoque.html">3 - registrar saida de unidades</a></p>
+    <p><a href="consultarEstoque.html">4 - consultar dados do equipamento</a></p>
+    <p>
+        <button type="button" onclick="voltarLogin()">voltar para o login</button>
+        <button type="button" onclick="encerrarSistema()">encerrar sistema</button>
+    </p>
+
+    <script type="text/javascript">
+        function mostrarEmail() {
+            let email = sessionStorage.getItem("emailUsuario");
+            if (email == null) {
+                email = "nao cadastrado";
+            }
+            document.getElementById("txtEmailUsuario").innerHTML = `email: ${email}`;
+        }
+
+        function voltarLogin() {
+            sessionStorage.clear();
+            location.replace("index.html");
+        }
+
+        function encerrarSistema() {
+            location.replace("encerrarSistema.html");
+        }
+    </script>
+</body>
+</html>

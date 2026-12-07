@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>registro de equipamento</title>
+    <meta charset="utf-8">
+    <script type="text/javascript" src="js/js-av2.js"></script>
+</head>
+<body onload="mostrarEmail()">
+    <p id="txtEmailUsuario"></p>
+    <h1>registrar Ar-condicionado</h1>
+    <p>
+        <label for="txtCodigo">codigo do produto</label>
+        <input id="txtCodigo" type="text" placeholder="digite o codigo" autofocus>
+    </p>
+    <p>
+        <label for="txtNome">nome para essa linha de Ar-condicionados:</label>
+        <input id="txtNome" type="text" placeholder="digite o nome">
+    </p>
+    <p>
+        <label for="txtMarca">marca</label>
+        <input id="txtMarca" type="text" placeholder="digite a marca">
+    </p>
+    <p>
+        <label for="txtModelo">modelo</label>
+        <input id="txtModelo" type="text" placeholder="digite o modelo">
+    </p>
+    <p>
+        <label for="txtQuantidade">quantidade em estoque</label>
+        <input id="txtQuantidade" type="text" placeholder="digite a quantidade">
+    </p>
+    <p id="txtMensagem"></p>
+    <p>
+        <button type="button" onclick="cadastrarProduto()">gravar equipamento</button>
+        <button type="button" onclick="retornarMenu()">retornar ao menu</button>
+    </p>
+
+    <script type="text/javascript">
+        function mostrarEmail() {
+            let email = sessionStorage.getItem("emailUsuario");
+            if (email == null) {
+                email = "nao cadastrado";
+            }
+            document.getElementById("txtEmailUsuario").innerHTML = `email: ${email}`;
+        }
+
+        function salvarProduto(produto) {
+            sessionStorage.setItem("codigoProduto", produto.codigoProduto);
+            sessionStorage.setItem("nomeProduto", produto.nomeProduto);
+            sessionStorage.setItem("marca", produto.marca);
+            sessionStorage.setItem("modelo", produto.modelo);
+            sessionStorage.setItem("quantidadeEstoque", produto.quantidadeEstoque);
+        }
+
+        function cadastrarProduto() {
+            let mensagem;
+            let codigoProduto = document.getElementById("txtCodigo").value;
+            let nomeProduto = document.getElementById("txtNome").value;
+            let marca = document.getElementById("txtMarca").value;
+            let modelo = document.getElementById("txtModelo").value;
+            let quantidadeEstoque = document.getElementById("txtQuantidade").value;
+
+            if (codigoProduto == "") {
+                mensagem = "preencha o codigo do produto";
+                document.getElementById("txtCodigo").focus();
+            } else if (nomeProduto == "") {
+                mensagem = "preencha o nome do produto";
+                document.getElementById("txtNome").focus();
+            } else if (marca == "") {
+                mensagem = "preencha a marca do produto";
+                document.getElementById("txtMarca").focus();
+            } else if (modelo == "") {
+                mensagem = "preencha o modelo do produto";
+                document.getElementById("txtModelo").focus();
+            } else if (quantidadeEstoque == "") {
+                mensagem = "preencha a quantidade em estoque";
+                document.getElementById("txtQuantidade").focus();
+            } else if (isNaN(quantidadeEstoque)) {
+                mensagem = "digite um valor numerico para o estoque";
+                document.getElementById("txtQuantidade").focus();
+            } else if (Number(quantidadeEstoque) < 0) {
+                mensagem = "a quantidade em estoque nao pode ser negativa";
+                document.getElementById("txtQuantidade").focus();
+            } else {
+                const estoque1 = new EstoqueArCondicionado(
+                    codigoProduto,
+                    nomeProduto,
+                    marca,
+                    modelo,
+                    Number(quantidadeEstoque)
+                );
+                salvarProduto(estoque1);
+                mensagem = "equipamento cadastrado com sucesso";
+            }
+
+            document.getElementById("txtMensagem").innerHTML = `<b>${mensagem}</b>`;
+        }
+
+        function retornarMenu() {
+            location.assign("menuPrincipal.html");
+        }
+    </script>
+</body>
+</html>

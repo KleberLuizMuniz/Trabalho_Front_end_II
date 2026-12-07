@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>sistema encerrado</title>
+    <meta charset="utf-8">
+</head>
+<body onload="mostrarEmail()">
+    <p id="txtEmailUsuario"></p>
+    <h1>sistema encerrado</h1>
+    <p>voce saiu do armazem de ar-condicionado</p>
+
+    <script type="text/javascript">
+        function mostrarEmail() {
+            let email = sessionStorage.getItem("emailUsuario");
+            if (email == null) {
+                email = "nao cadastrado";
+            }
+            document.getElementById("txtEmailUsuario").innerHTML = `email: ${email}`;
+        }
+    </script>
+</body>
+</html>

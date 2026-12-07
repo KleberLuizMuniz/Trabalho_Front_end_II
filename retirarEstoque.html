@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>saida de unidades</title>
+    <meta charset="utf-8">
+    <script type="text/javascript" src="js/js-av2.js"></script>
+</head>
+<body onload="mostrarEmail()">
+    <p id="txtEmailUsuario"></p>
+    <h1>saida de unidades</h1>
+    <p>
+        <label for="txtQuantidade">quantidade de ar-condicionados removidos: </label>
+        <input id="txtQuantidade" type="text" placeholder="digite a quantidade" autofocus>
+    </p>
+    <p id="txtMensagem"></p>
+    <p>
+        <button type="button" onclick="retirarEstoque()">gravar saida</button>
+        <button type="button" onclick="retornarMenu()">retornar ao menu</button>
+    </p>
+
+    <script type="text/javascript">
+        function mostrarEmail() {
+            let email = sessionStorage.getItem("emailUsuario");
+            if (email == null) {
+                email = "nao cadastrado";
+            }
+            document.getElementById("txtEmailUsuario").innerHTML = `email: ${email}`;
+        }
+
+        function obterProduto() {
+            return new EstoqueArCondicionado(
+                sessionStorage.getItem("codigoProduto"),
+                sessionStorage.getItem("nomeProduto"),
+                sessionStorage.getItem("marca"),
+                sessionStorage.getItem("modelo"),
+                Number(sessionStorage.getItem("quantidadeEstoque"))
+            );
+        }
+
+        function salvarProduto(produto) {
+            sessionStorage.setItem("codigoProduto", produto.codigoProduto);
+            sessionStorage.setItem("nomeProduto", produto.nomeProduto);
+            sessionStorage.setItem("marca", produto.marca);
+            sessionStorage.setItem("modelo", produto.modelo);
+            sessionStorage.setItem("quantidadeEstoque", produto.quantidadeEstoque);
+        }
+
+        function retirarEstoque() {
+            let mensagem;
+            let quantidade = document.getElementById("txtQuantidade").value;
+
+            if (sessionStorage.getItem("codigoProduto") == null) {
+                mensagem = "cadastre um equipamento antes de registrar a saida";
+            } else if (quantidade == "") {
+                mensagem = "preencha a quantidade para saida";
+                document.getElementById("txtQuantidade").focus();
+            } else if (isNaN(quantidade)) {
+                mensagem = "digite uma quantidade numerica";
+                document.getElementById("txtQuantidade").focus();
+            } else if (Number(quantidade) <= 0) {
+                mensagem = "digite uma quantidade maior que zero";
+                document.getElementById("txtQuantidade").focus();
+            } else {
+                const estoque1 = obterProduto();
+                if (estoque1.retirarUnidades(Number(quantidade))) {
+                    salvarProduto(estoque1);
+                    mensagem = "saida registrada com sucesso";
+                } else {
+                    mensagem = "estoque insuficiente para essa saida";
+                }
+            }
+
+            document.getElementById("txtMensagem").innerHTML = `<b>${mensagem}</b>`;
+        }
+
+        function retornarMenu() {
+            location.assign("menuPrincipal.html");
+        }
+    </script>
+</body>
+</html>
